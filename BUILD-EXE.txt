@@ -1,0 +1,14 @@
+HOW TO GET THE WINDOWS EXE
+
+This project is source code; it is not itself an EXE.
+
+Easiest method:
+1. Create a GitHub repository and upload all files from this folder, including .github/workflows/build-windows.yml.
+2. Open the repository's Actions tab.
+3. Select "Build Windows EXE" and run the workflow (or push to the main branch).
+4. When the run finishes, open the run and download the artifact named
+   CleanMyPC-Gaming-Windows-x64.
+5. Extract the artifact and run CleanMyPC.Gaming.exe on Windows 10/11 x64.
+
+The workflow builds a self-contained Windows x64 app, so the target PC does not
+need the .NET runtime installed.

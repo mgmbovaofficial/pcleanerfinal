@@ -1,0 +1,79 @@
+<Window x:Class="CleanMyPC.Gaming.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CleanMyPC Gaming Edition" Height="690" Width="1040"
+        MinHeight="620" MinWidth="900" Background="#0D1117" Foreground="#F1F5F9"
+        WindowStartupLocation="CenterScreen">
+  <Grid Margin="26">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel>
+      <StackPanel>
+        <TextBlock Text="CleanMyPC" FontSize="27" FontWeight="Bold"/>
+        <TextBlock Text="GAMING EDITION  •  WINDOWS PERFORMANCE TOOL" Foreground="#8B98A9" FontSize="10"/>
+      </StackPanel>
+      <Border DockPanel.Dock="Right" Background="#173326" CornerRadius="14" Padding="12,7" VerticalAlignment="Center">
+        <TextBlock Text="●  PROTECTION-FIRST MODE" Foreground="#67E6A5" FontSize="11" FontWeight="SemiBold"/>
+      </Border>
+    </DockPanel>
+    <TextBlock Grid.Row="1" Text="Performance overview" FontSize="20" FontWeight="SemiBold" Margin="0,28,0,14"/>
+    <Grid Grid.Row="2">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="0.9*"/></Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0">
+        <UniformGrid Columns="2" Rows="1">
+          <Border Background="#171C24" CornerRadius="14" Padding="18" Margin="0,0,8,12">
+            <StackPanel><TextBlock Text="CPU LOAD" Foreground="#8B98A9" FontSize="11"/><TextBlock x:Name="CpuText" Text="--%" FontSize="31" FontWeight="Bold" Margin="0,7,0,0"/><ProgressBar x:Name="CpuBar" Height="5" Maximum="100" Foreground="#67E6A5" Background="#29313C"/></StackPanel>
+          </Border>
+          <Border Background="#171C24" CornerRadius="14" Padding="18" Margin="8,0,0,12">
+            <StackPanel><TextBlock Text="MEMORY USED" Foreground="#8B98A9" FontSize="11"/><TextBlock x:Name="RamText" Text="--%" FontSize="31" FontWeight="Bold" Margin="0,7,0,0"/><ProgressBar x:Name="RamBar" Height="5" Maximum="100" Foreground="#67E6A5" Background="#29313C"/></StackPanel>
+          </Border>
+        </UniformGrid>
+        <Border Background="#171C24" CornerRadius="14" Padding="20">
+          <StackPanel>
+            <TextBlock Text="GAME BOOST" FontSize="16" FontWeight="SemiBold"/>
+            <TextBlock Text="Give a supported game a modest process-priority preference. This does not overclock hardware or guarantee higher FPS." Foreground="#AAB4C2" TextWrapping="Wrap" Margin="0,8,0,12"/>
+            <ComboBox x:Name="GameChoice" Height="34" Background="#242B36" Foreground="#101820">
+              <ComboBoxItem Content="Auto-detect supported game" IsSelected="True"/>
+              <ComboBoxItem Content="Fortnite"/>
+              <ComboBoxItem Content="Minecraft (Java)"/>
+              <ComboBoxItem Content="Minecraft (Bedrock)"/>
+              <ComboBoxItem Content="Roblox"/>
+            </ComboBox>
+            <Button x:Name="BoostButton" Content="Enable game boost" Click="Boost_Click"/>
+            <TextBlock x:Name="BoostStatus" Text="No changes made yet." Foreground="#AAB4C2" TextWrapping="Wrap" Margin="0,10,0,0"/>
+            <Button Content="Restore game process priorities" Background="#303946" Foreground="#F1F5F9" Click="Restore_Click"/>
+          </StackPanel>
+        </Border>
+        <Border Background="#171C24" CornerRadius="14" Padding="20" Margin="0,14,0,0">
+          <StackPanel>
+            <TextBlock Text="SAFE TEMP CLEANER" FontSize="16" FontWeight="SemiBold"/>
+            <TextBlock Text="Scans your current user's temporary folder. Files older than 7 days are eligible; locked files and folders are skipped." Foreground="#AAB4C2" TextWrapping="Wrap" Margin="0,8,0,10"/>
+            <TextBlock x:Name="CleanupStatus" Text="Ready to scan." Foreground="#AAB4C2"/>
+            <StackPanel Orientation="Horizontal">
+              <Button Content="Scan temp files" Click="Scan_Click" Margin="0,6,8,0"/>
+              <Button Content="Delete eligible files" Click="Clean_Click" Background="#303946" Foreground="#F1F5F9"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Grid.Column="2">
+        <Border Background="#171C24" CornerRadius="14" Padding="20">
+          <StackPanel>
+            <TextBlock Text="SUPPORTED GAMES" FontSize="16" FontWeight="SemiBold"/>
+            <TextBlock Text="Fortnite  ·  Minecraft  ·  Roblox  ·  Other games" Foreground="#AAB4C2" TextWrapping="Wrap" Margin="0,10,0,0"/>
+            <Separator Margin="0,16" Background="#303946"/>
+            <TextBlock Text="RUNNING GAME PROCESSES" FontSize="11" Foreground="#8B98A9"/>
+            <TextBlock x:Name="GamesText" Text="Checking..." TextWrapping="Wrap" Margin="0,8,0,0"/>
+            <Button Content="Refresh process list" Background="#303946" Foreground="#F1F5F9" Click="Refresh_Click"/>
+          </StackPanel>
+        </Border>
+        <Border Background="#171C24" CornerRadius="14" Padding="20" Margin="0,14,0,0">
+          <StackPanel>
+            <TextBlock Text="GOOD TO KNOW" FontSize="16" FontWeight="SemiBold"/>
+            <TextBlock Text="• FPS depends on your hardware, game settings and thermals.&#10;• This app won't kill Windows services or game anti-cheat processes.&#10;• Boost uses AboveNormal priority only.&#10;• Use Restore after gaming to return priorities to Normal." Foreground="#AAB4C2" TextWrapping="Wrap" Margin="0,10,0,0" LineHeight="22"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+    <TextBlock Grid.Row="3" Text="CleanMyPC is a community project. Review changes before applying them." Foreground="#657386" FontSize="10" Margin="0,18,0,0"/>
+  </Grid>
+</Window>
